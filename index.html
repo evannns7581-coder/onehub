@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b16">
+<meta name="description" content="ONEHUB — free everyday tools for learning, productivity and more.">
+<title>ONEHUB — Everything useful, in one place</title>
+<style>
+:root{--blue:#2563eb;--blue-dark:#1d4ed8;--ink:#172554;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--white:#fff;--shadow:0 8px 28px rgba(15,23,42,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:21px;font-weight:850;letter-spacing:-.7px;white-space:nowrap}.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--blue);display:grid;place-items:center;color:white;font-size:19px}.navlinks{display:flex;gap:18px;margin-left:auto}.navlinks a{color:#475569;text-decoration:none;font-size:14px;font-weight:600}.navlinks a:hover{color:var(--blue)}.menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:9px;padding:8px 11px}
+main{max-width:1180px;margin:auto;padding:36px 22px 70px}.hero{background:linear-gradient(120deg,#eff6ff,#fff 65%);border:1px solid #dbeafe;border-radius:24px;padding:48px 42px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:24px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px}.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.06;letter-spacing:-2px;margin:12px 0}.hero p{color:#52627a;font-size:17px;line-height:1.7;max-width:590px;margin:0 0 23px}.primary{border:0;background:var(--blue);color:white;padding:12px 18px;border-radius:11px;font-weight:700;box-shadow:0 5px 12px #2563eb30}.primary:hover{background:var(--blue-dark)}.hero-art{display:flex;justify-content:center;align-items:center}.hub-orb{width:190px;height:190px;border-radius:42px;background:linear-gradient(145deg,#2563eb,#60a5fa);display:grid;place-items:center;color:white;font-size:76px;box-shadow:0 24px 55px #2563eb35;transform:rotate(-7deg)}
+.search-wrap{margin:27px 0 34px;display:flex;gap:10px}.search{width:100%;border:1px solid var(--line);border-radius:13px;padding:15px 17px;background:white;outline:none;box-shadow:0 2px 8px #0f172a08}.search:focus,input:focus,textarea:focus,select:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #dbeafe;outline:none}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 16px}.section-head h2{font-size:23px;margin:0;letter-spacing:-.5px}.section-head p{color:var(--muted);margin:5px 0 0;font-size:14px}.count{color:var(--muted);font-size:13px}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tool-card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;text-align:left;transition:.18s;box-shadow:0 2px 8px #0f172a05;min-height:160px}.tool-card:hover{transform:translateY(-3px);border-color:#bfdbfe;box-shadow:var(--shadow)}.tool-icon{width:43px;height:43px;border-radius:13px;background:#eff6ff;color:var(--blue);display:grid;place-items:center;font-size:21px;margin-bottom:13px}.tool-card h3{font-size:16px;margin:0 0 6px}.tool-card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}.tool-card .tag{display:inline-block;color:#1d4ed8;background:#eff6ff;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:750;margin-top:13px}
+.panel{margin-top:30px;background:white;border:1px solid var(--line);border-radius:19px;padding:24px;box-shadow:0 2px 8px #0f172a05;scroll-margin-top:90px}.panel h2{margin:0 0 6px;font-size:22px}.panel .sub{color:var(--muted);font-size:14px;margin:0 0 19px}.tool-area{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}.field label{font-size:13px;font-weight:700;color:#334155}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:white;color:var(--ink)}textarea{min-height:140px;resize:vertical}.btn-row{display:flex;gap:9px;flex-wrap:wrap}.secondary{border:1px solid var(--line);background:white;color:#334155;border-radius:10px;padding:10px 14px;font-weight:650}.secondary:hover{background:#f8fafc}.result{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:48px;color:#334155;overflow-wrap:anywhere}.big-time{font-size:38px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums;margin:10px 0 18px}.calc{max-width:340px}.calc-display{width:100%;padding:16px!important;text-align:right;font-size:26px;font-weight:700;margin-bottom:10px}.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.calc-grid button{padding:14px 5px;border:1px solid var(--line);background:#f8fafc;border-radius:10px;font-weight:700;color:var(--ink)}.calc-grid button.operator{background:#eff6ff;color:var(--blue)}.calc-grid button.equal{background:var(--blue);color:white}.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}.footer{border-top:1px solid var(--line);background:white;text-align:center;padding:25px;color:var(--muted);font-size:13px}.empty{padding:28px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:15px;grid-column:1/-1}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:34px 26px}.hero-art{display:none}.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-area{grid-template-columns:1fr}.navlinks{display:none;position:absolute;top:62px;left:0;right:0;background:white;border-bottom:1px solid var(--line);padding:18px 22px;flex-direction:column}.navlinks.open{display:flex}.menu-btn{display:block;margin-left:auto}}
+@media(max-width:520px){main{padding:22px 14px 50px}.nav{padding:12px 14px}.tools-grid{grid-template-columns:1fr 1fr;gap:10px}.tool-card{padding:14px;min-height:155px}.hero{padding:29px 21px}.hero p{font-size:15px}.section-head{align-items:start;flex-direction:column}.panel{padding:18px}.brand{font-size:19px}}
+
+/* ONEHUB FUTURISTIC DARK THEME */
+:root{
+ --blue:#58a6ff;--blue-dark:#2878e8;--ink:#eef4ff;--muted:#9aa9c2;
+ --line:rgba(148,169,205,.17);--bg:#070b16;--white:#0e1628;
+ --shadow:0 12px 38px rgba(0,0,0,.28);
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:radial-gradient(ellipse at 15% 0%,rgba(37,99,235,.14),transparent 34%),radial-gradient(ellipse at 90% 12%,rgba(139,92,246,.10),transparent 30%),#070b16;color:var(--ink)}
+.topbar{background:rgba(7,11,22,.86);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.brand{color:#f3f7ff}.brand-mark{background:linear-gradient(135deg,#2563eb,#8b5cf6);box-shadow:0 0 22px rgba(59,130,246,.4)}
+.navlinks a{color:#a8b6ce}.navlinks a:hover{color:#7dd3fc}
+.menu-btn{border-color:var(--line);background:#111c31;color:#eaf2ff}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,rgba(20,37,68,.94),rgba(12,19,36,.94) 68%);border:1px solid rgba(96,165,250,.25);box-shadow:0 20px 65px rgba(0,0,0,.22)}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(96,165,250,.12);border-radius:50%;right:8%;top:-190px;box-shadow:0 0 0 35px rgba(96,165,250,.025),0 0 0 75px rgba(96,165,250,.02);pointer-events:none}
+.eyebrow{color:#7dd3fc}
+.hero h1{color:#f4f7ff}
+.hero p{color:#aebbd0}
+.primary{background:linear-gradient(135deg,#2563eb,#4f46e5);box-shadow:0 7px 24px rgba(37,99,235,.28);transition:transform .18s,box-shadow .18s}
+.primary:hover{background:linear-gradient(135deg,#3b82f6,#6366f1);box-shadow:0 9px 30px rgba(59,130,246,.4);transform:translateY(-1px)}
+.hub-orb{background:radial-gradient(circle at 30% 25%,#8be9ff,#3478f6 48%,#5632b8 100%);box-shadow:0 0 35px rgba(59,130,246,.42),0 0 85px rgba(124,58,237,.2);border:1px solid rgba(255,255,255,.25)}
+.search{background:#0d1729;border-color:var(--line);color:#eef4ff;box-shadow:0 5px 20px rgba(0,0,0,.18)}
+.search::placeholder,.field input::placeholder,.field textarea::placeholder{color:#71819c}
+.search:focus,input:focus,textarea:focus,select:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(59,130,246,.16)}
+.section-head h2,.panel h2{color:#f1f5ff}
+.section-head p,.section-head .count,.panel .sub{color:#94a3bd}
+.tool-card{background:linear-gradient(145deg,#111d32,#0c1526);border-color:var(--line);box-shadow:0 7px 24px rgba(0,0,0,.16);color:#eef4ff}
+.tool-card:hover{transform:translateY(-4px);border-color:rgba(96,165,250,.55);box-shadow:0 12px 35px rgba(37,99,235,.14),0 0 0 1px rgba(96,165,250,.08)}
+.tool-icon{background:linear-gradient(135deg,rgba(37,99,235,.22),rgba(124,58,237,.2));color:#83c5ff;border:1px solid rgba(96,165,250,.15)}
+.tool-card h3{color:#edf4ff}.tool-card p{color:#9aa9c2}
+.tool-card .tag{color:#9bcaff;background:rgba(37,99,235,.15);border:1px solid rgba(96,165,250,.13)}
+.panel{background:linear-gradient(145deg,rgba(17,29,50,.96),rgba(11,19,34,.96));border-color:var(--line);box-shadow:var(--shadow)}
+.field label{color:#c6d2e5}
+.field input,.field textarea,.field select{background:#091326;border-color:var(--line);color:#eef4ff}
+.field select option{background:#0d1729;color:#eef4ff}
+.secondary{background:#142139;border-color:var(--line);color:#dbe8ff}
+.secondary:hover{background:#1a2b49;border-color:rgba(96,165,250,.35)}
+.result{background:#091326;border-color:var(--line);color:#cbd8ec}
+.calc-grid button{background:#142139;border-color:var(--line);color:#e5efff}
+.calc-grid button:hover{background:#1c3153;border-color:rgba(96,165,250,.4)}
+.calc-grid button.operator{background:rgba(37,99,235,.18);color:#8bc5ff}
+.calc-grid button.equal{background:linear-gradient(135deg,#2563eb,#4f46e5);color:white}
+.calc-display{background:#071020!important;color:#f5f8ff!important}
+.notice{color:#8191ac}
+.empty{background:#101b30;border-color:var(--line);color:#a8b6ce}
+.footer{background:#080e1b;border-top-color:var(--line);color:#8292ad}
+.navlinks.open{background:#0b1425;border-bottom-color:var(--line)}
+::selection{background:rgba(59,130,246,.35);color:white}
+@media(max-width:800px){.navlinks{background:#0b1425;border-bottom-color:var(--line)}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="nav">
+    <a class="brand" href="#" aria-label="ONEHUB home"><span class="brand-mark">✳</span> ONEHUB</a>
+    <div class="navlinks" id="navlinks">
+      <a href="#tools">All tools</a><a href="#productivity">Productivity</a><a href="#learning">Learning</a><a href="#about">About</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">A little help for everyday life</div>
+      <h1>Everything useful.<br><span style="color:#2563eb">All in one place.</span></h1>
+      <p>Welcome to ONEHUB — a growing collection of simple, free tools for getting things done, learning new things and making everyday tasks easier.</p>
+      <button class="primary" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Explore free tools →</button>
+    </div>
+    <div class="hero-art"><div class="hub-orb">✳</div></div>
+  </section>
+
+  <div class="search-wrap">
+    <input class="search" id="toolSearch" type="search" placeholder="Search tools, e.g. calculator, notes, timer..." aria-label="Search tools">
+  </div>
+
+  <section id="tools">
+    <div class="section-head"><div><h2>Explore ONEHUB</h2><p>Useful tools, ready when you need them.</p></div><span class="count" id="toolCount">8 tools</span></div>
+    <div class="tools-grid" id="toolsGrid">
+      <button class="tool-card" data-search="calculator maths calculate arithmetic" data-target="calculator"><span class="tool-icon">＋</span><h3>Calculator</h3><p>Quickly do everyday calculations.</p><span class="tag">EVERYDAY</span></button>
+      <button class="tool-card" data-search="notes write save ideas memo" data-target="notes"><span class="tool-icon">▤</span><h3>Quick Notes</h3><p>Write notes and keep them in this browser.</p><span class="tag">PRODUCTIVITY</span></button>
+      <button class="tool-card" data-search="stopwatch time stopwatch" data-target="stopwatch"><span class="tool-icon">◷</span><h3>Stopwatch</h3><p>Track how long a task takes.</p><span class="tag">PRODUCTIVITY</span></button>
+      <button class="tool-card" data-search="timer countdown focus" data-target="timer"><span class="tool-icon">◴</span><h3>Countdown Timer</h3><p>Set a timer for study or daily tasks.</p><span class="tag">PRODUCTIVITY</span></button>
+      <button class="tool-card" data-search="word counter text writing words characters" data-target="wordcounter"><span class="tool-icon">¶</span><h3>Word Counter</h3><p>Count words and characters in text.</p><span class="tag">WRITING</span></button>
+      <button class="tool-card" data-search="unit converter length weight temperature" data-target="converter"><span class="tool-icon">⇄</span><h3>Unit Converter</h3><p>Convert common length, weight and temperature units.</p><span class="tag">EVERYDAY</span></button>
+      <button class="tool-card" data-search="quiz learning study knowledge" data-target="quiz"><span class="tool-icon">✎</span><h3>Mini Quiz</h3><p>Test yourself with a few general knowledge questions.</p><span class="tag">LEARNING</span></button>
+      <button class="tool-card" data-search="focus pomodoro study productivity" data-target="timer"><span class="tool-icon">◎</span><h3>Focus Session</h3><p>Use the countdown timer for a focused work session.</p><span class="tag">LEARNING</span></button>
+    </div>
+    <div class="empty hidden" id="noResults">No tools found. Try another search.</div>
+  </section>
+
+  <section class="panel" id="calculator">
+    <h2>Calculator</h2><p class="sub">A simple calculator for everyday maths.</p>
+    <div class="calc"><input class="calc-display" id="calcDisplay" value="0" readonly aria-label="Calculator display">
+      <div class="calc-grid">
+        <button data-calc="clear">AC</button><button data-calc="back">⌫</button><button data-calc="(">(</button><button class="operator" data-calc="/">÷</button>
+        <button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button class="operator" data-calc="*">×</button>
+        <button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button class="operator" data-calc="-">−</button>
+        <button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button class="operator" data-calc="+">+</button>
+        <button data-calc="0">0</button><button data-calc=".">.</button><button data-calc=")">)</button><button class="equal" data-calc="equals">=</button>
+      </div>
+    </div>
+    <p class="notice">Only standard arithmetic is supported. Avoid entering sensitive information into shared devices.</p>
+  </section>
+
+  <section class="panel" id="notes">
+    <h2>Quick Notes</h2><p class="sub">Your notes are saved in this browser on this device.</p>
+    <div class="field"><label for="noteText">Your note</label><textarea id="noteText" placeholder="Write an idea, reminder or task..."></textarea></div>
+    <div class="btn-row"><button class="primary" id="saveNote">Save note</button><button class="secondary" id="clearNote">Clear editor</button></div>
+    <div class="field" style="margin-top:18px"><label>Saved note</label><div class="result" id="savedNote">No note saved yet.</div></div>
+    <p class="notice">Notes use browser storage on this device. They are not uploaded or synced to an account. Do not store passwords or private information here.</p>
+  </section>
+
+  <section class="panel" id="stopwatch">
+    <h2>Stopwatch</h2><p class="sub">Measure elapsed time.</p>
+    <div class="big-time" id="stopwatchDisplay">00:00.0</div>
+    <div class="btn-row"><button class="primary" id="swStart">Start</button><button class="secondary" id="swReset">Reset</button></div>
+  </section>
+
+  <section class="panel" id="timer">
+    <h2>Countdown Timer</h2><p class="sub">Set a time for a study session, break or task.</p>
+    <div class="tool-area"><div>
+      <div class="field"><label for="timerMinutes">Minutes</label><input id="timerMinutes" type="number" min="0" max="999" value="5"></div>
+      <div class="field"><label for="timerSeconds">Seconds</label><input id="timerSeconds" type="number" min="0" max="59" value="0"></div>
+      <div class="btn-row"><button class="primary" id="timerStart">Start</button><button class="secondary" id="timerReset">Reset</button></div>
+    </div><div><div class="big-time" id="timerDisplay">05:00</div><div class="result" id="timerStatus" aria-live="polite">Ready when you are.</div></div></div>
+  </section>
+
+  <section class="panel" id="wordcounter">
+    <h2>Word Counter</h2><p class="sub">Count words, characters and paragraphs as you type.</p>
+    <div class="field"><label for="countText">Paste or type your text</label><textarea id="countText" placeholder="Start typing here..."></textarea></div>
+    <div class="tool-area"><div class="result">Words: <strong id="words">0</strong></div><div class="result">Characters: <strong id="chars">0</strong></div><div class="result">Characters (no spaces): <strong id="charsNoSpace">0</strong></div><div class="result">Paragraphs: <strong id="paragraphs">0</strong></div></div>
+  </section>
+
+  <section class="panel" id="converter">
+    <h2>Unit Converter</h2><p class="sub">Convert common measurements.</p>
+    <div class="tool-area">
+      <div class="field"><label for="convertCategory">Category</label><select id="convertCategory"><option value="length">Length</option><option value="weight">Weight</option><option value="temperature">Temperature</option></select></div>
+      <div class="field"><label for="convertValue">Value</label><input id="convertValue" type="number" value="1"></div>
+      <div class="field"><label for="fromUnit">From</label><select id="fromUnit"></select></div>
+      <div class="field"><label for="toUnit">To</label><select id="toUnit"></select></div>
+    </div>
+    <div class="result" id="convertResult" aria-live="polite">1 kilometre = 1000 metres</div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>Mini Quiz</h2><p class="sub">A tiny general-knowledge challenge.</p>
+    <div id="quizBox"><strong id="quizQuestion">Which planet is known as the Red Planet?</strong>
+      <div class="btn-row" id="quizOptions" style="margin:15px 0"></div>
+      <div class="result" id="quizFeedback" aria-live="polite">Choose an answer to check it.</div>
+      <button class="secondary" id="nextQuestion" style="margin-top:12px">Next question →</button>
+    </div>
+  </section>
+
+  <section class="panel" id="about">
+    <h2>About ONEHUB</h2><p class="sub">A free collection of practical tools, built to make everyday tasks a little easier.</p>
+    <p style="color:#475569;line-height:1.7;margin:0">ONEHUB is an independent project. This first version runs directly in your browser and does not require an account. More tools can be added as the project grows.</p>
+  </section>
+</main>
+<footer class="footer">© <span id="year"></span> ONEHUB · Free tools for everyone · Made with care.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+$('year').textContent = new Date().getFullYear();
+$('menuBtn').addEventListener('click', () => $('navlinks').classList.toggle('open'));
+$('navlinks').querySelectorAll('a').forEach(a => a.addEventListener('click', () => $('navlinks').classList.remove('open')));
+
+// Search and tool cards
+const cards = [...document.querySelectorAll('.tool-card')];
+$('toolSearch').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase().trim(); let visible = 0;
+  cards.forEach(card => { const show = (card.innerText + ' ' + card.dataset.search).toLowerCase().includes(q); card.classList.toggle('hidden', !show); if(show) visible++; });
+  $('toolCount').textContent = `${visible} tool${visible===1?'':'s'}`;
+  $('noResults').classList.toggle('hidden', visible !== 0);
+});
+cards.forEach(card => card.addEventListener('click', () => $(card.dataset.target).scrollIntoView({behavior:'smooth'})));
+
+// Calculator: accepts only digits, decimal points, parentheses and arithmetic operators.
+let calcExpression = '';
+$('calcDisplay').value = '0';
+document.querySelectorAll('[data-calc]').forEach(btn => btn.addEventListener('click', () => {
+  const key = btn.dataset.calc;
+  if (key === 'clear') calcExpression = '';
+  else if (key === 'back') calcExpression = calcExpression.slice(0,-1);
+  else if (key === 'equals') {
+    if (!calcExpression || !/^[0-9+\-*/().\s]+$/.test(calcExpression)) { $('calcDisplay').value = 'Invalid'; calcExpression=''; return; }
+    try { const result = Function('"use strict"; return (' + calcExpression + ')')(); if (!Number.isFinite(result)) throw Error(); calcExpression = String(Math.round((result + Number.EPSILON)*1e10)/1e10); }
+    catch { calcExpression=''; $('calcDisplay').value='Invalid'; return; }
+  } else calcExpression += key;
+  $('calcDisplay').value = calcExpression || '0';
+}));
+
+// Notes stored locally in this browser.
+try { $('savedNote').textContent = localStorage.getItem('onehub-note') || 'No note saved yet.'; } catch {}
+$('saveNote').addEventListener('click', () => {
+  const note = $('noteText').value.trim();
+  try { localStorage.setItem('onehub-note', note); $('savedNote').textContent = note || 'No note saved yet.'; }
+  catch { $('savedNote').textContent = 'Browser storage is unavailable in this session.'; }
+});
+$('clearNote').addEventListener('click', () => $('noteText').value='');
+
+// Stopwatch
+let swRunning=false, swStart=0, swElapsed=0, swFrame=null;
+function drawStopwatch(){const t=swElapsed+(swRunning?performance.now()-swStart:0);const tenths=Math.floor(t/100);const mins=Math.floor(tenths/600);const secs=Math.floor(tenths/10)%60;$('stopwatchDisplay').textContent=`${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}.${tenths%10}`;if(swRunning)swFrame=requestAnimationFrame(drawStopwatch);}
+$('swStart').addEventListener('click',()=>{swRunning=!swRunning;if(swRunning){swStart=performance.now();$('swStart').textContent='Pause';drawStopwatch();}else{swElapsed+=performance.now()-swStart;cancelAnimationFrame(swFrame);$('swStart').textContent='Resume';drawStopwatch();}});
+$('swReset').addEventListener('click',()=>{swRunning=false;swElapsed=0;cancelAnimationFrame(swFrame);$('swStart').textContent='Start';drawStopwatch();});
+
+// Countdown timer
+let timerRemaining=300, timerInterval=null, timerEnd=0;
+function timerDisplay(){const m=Math.floor(timerRemaining/60),s=timerRemaining%60;$('timerDisplay').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
+function stopTimer(){clearInterval(timerInterval);timerInterval=null;$('timerStart').textContent='Start';}
+$('timerStart').addEventListener('click',()=>{
+  if(timerInterval){stopTimer();$('timerStatus').textContent='Paused.';return;}
+  if(timerRemaining<=0){timerRemaining=Math.max(0,Number($('timerMinutes').value||0)*60+Number($('timerSeconds').value||0));}
+  if(timerRemaining<=0){$('timerStatus').textContent='Please set a time greater than zero.';return;}
+  timerEnd=Date.now()+timerRemaining*1000;$('timerStart').textContent='Pause';$('timerStatus').textContent='Timer running.';
+  timerInterval=setInterval(()=>{timerRemaining=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));timerDisplay();if(timerRemaining<=0){stopTimer();$('timerStatus').textContent='Time is up!';}},200);
+});
+$('timerReset').addEventListener('click',()=>{stopTimer();timerRemaining=Math.max(0,Number($('timerMinutes').value||0)*60+Number($('timerSeconds').value||0));timerDisplay();$('timerStatus').textContent='Ready when you are.';});
+['timerMinutes','timerSeconds'].forEach(id=>$(id).addEventListener('change',()=>{if(!timerInterval){timerRemaining=Math.max(0,Math.min(999*60+59,Number($('timerMinutes').value||0)*60+Number($('timerSeconds').value||0)));timerDisplay();}}));
+
+// Word counter
+$('countText').addEventListener('input',e=>{const t=e.target.value;const words=t.trim()?t.trim().split(/\s+/).length:0;$('words').textContent=words;$('chars').textContent=t.length;$('charsNoSpace').textContent=t.replace(/\s/g,'').length;$('paragraphs').textContent=t.trim()?t.trim().split(/\n\s*\n/).length:0;});
+
+// Unit converter
+const unitSets={
+ length:{km:1000,m:1,cm:.01,mm:.001,mi:1609.344,ft:.3048},
+ weight:{kg:1000,g:1,mg:.001,lb:453.59237,oz:28.349523125},
+ temperature:{'°C':1,'°F':1,'K':1}
+};
+const labels={km:'Kilometres',m:'Metres',cm:'Centimetres',mm:'Millimetres',mi:'Miles',ft:'Feet',kg:'Kilograms',g:'Grams',mg:'Milligrams',lb:'Pounds',oz:'Ounces','°C':'Celsius','°F':'Fahrenheit',K:'Kelvin'};
+function fillUnits(){const cat=$('convertCategory').value;const units=Object.keys(unitSets[cat]);['fromUnit','toUnit'].forEach(id=>{$(id).innerHTML=units.map(u=>`<option value="${u}">${labels[u]}</option>`).join('');});$('fromUnit').value=cat==='length'?'km':cat==='weight'?'kg':'°C';$('toUnit').value=cat==='length'?'m':cat==='weight'?'g':'°F';convert();}
+function convertTemp(v,from,to){let c=from==='°C'?v:from==='°F'?(v-32)*5/9:v-273.15;return to==='°C'?c:to==='°F'?c*9/5+32:c+273.15;}
+function convert(){const cat=$('convertCategory').value,v=Number($('convertValue').value),from=$('fromUnit').value,to=$('toUnit').value;if(!Number.isFinite(v)){$('convertResult').textContent='Enter a valid number.';return;}const out=cat==='temperature'?convertTemp(v,from,to):v*unitSets[cat][from]/unitSets[cat][to];$('convertResult').textContent=`${v} ${from} = ${Number(out.toPrecision(8))} ${to}`;}
+$('convertCategory').addEventListener('change',fillUnits);['convertValue','fromUnit','toUnit'].forEach(id=>$(id).addEventListener('input',convert));fillUnits();
+
+// Small offline general-knowledge quiz
+const questions=[
+ {q:'Which planet is known as the Red Planet?',a:['Venus','Mars','Jupiter','Mercury'],correct:1,why:'Mars looks reddish because iron minerals in its soil have oxidised.'},
+ {q:'What does HTML mainly define?',a:['A webpage structure','Computer hardware','A Wi-Fi signal','A photo filter'],correct:0,why:'HTML describes the structure and content of webpages.'},
+ {q:'How many sides does a hexagon have?',a:['Five','Six','Seven','Eight'],correct:1,why:'A hexagon has six sides.'},
+ {q:'Which gas do plants absorb from the air for photosynthesis?',a:['Oxygen','Nitrogen','Carbon dioxide','Helium'],correct:2,why:'Plants use carbon dioxide, water and light to make sugars.'}
+];let quizIndex=0,quizAnswered=false;
+function showQuestion(){const q=questions[quizIndex];$('quizQuestion').textContent=`${quizIndex+1}/${questions.length}. ${q.q}`;$('quizOptions').innerHTML='';$('quizFeedback').textContent='Choose an answer to check it.';quizAnswered=false;q.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='secondary';b.textContent=answer;b.addEventListener('click',()=>{if(quizAnswered)return;quizAnswered=true;$('quizFeedback').textContent=(i===q.correct?'Correct! ':'Not quite. ')+q.why;});$('quizOptions').appendChild(b);});}
+$('nextQuestion').addEventListener('click',()=>{quizIndex=(quizIndex+1)%questions.length;showQuestion();});showQuestion();
+</script>
+</body>
+</html>
